@@ -11,6 +11,11 @@ I'm building it while making that move myself.
 - Docker with Compose v2 (`docker compose version` should print v2.x)
 
 ## Run the local stack
+
+### Build
+```bash
+./backend/gradlew -p backend build
+```
 ```bash
 docker compose up -d
 docker compose ps        # wait until every service shows (healthy)

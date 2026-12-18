@@ -1,4 +1,4 @@
-## M2 · Local stack with Docker Compose (2026-12-16 to 2026-12-18)
+# M2 · Local stack with Docker Compose (2026-12-16 to 2026-12-18)
 
 **Built:** compose.yaml with four services: Postgres (pgvector:pg17),
 Redis 8, Kafka 4.4.0 in KRaft mode, and Kafka UI. Postgres and Kafka
