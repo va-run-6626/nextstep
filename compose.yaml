@@ -50,6 +50,11 @@ services:
     environment:
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+    healthcheck:
+      test: ["CMD","wget","-q","--spider","http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
     depends_on:
       kafka:
         condition: service_healthy
