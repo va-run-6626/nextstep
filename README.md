@@ -1,6 +1,6 @@
 # nextstep
 
-## What this is 
+## What this is
 NextStep helps developers moving into AI decide what to learn next: a skill assessment, a personal roadmap and a weekly next step.
 
 I'm building it while making that move myself.
@@ -11,11 +11,6 @@ I'm building it while making that move myself.
 - Docker with Compose v2 (`docker compose version` should print v2.x)
 
 ## Run the local stack
-
-### Build
-```bash
-./backend/gradlew -p backend build
-```
 ```bash
 docker compose up -d
 docker compose ps        # wait until every service shows (healthy)
@@ -30,3 +25,8 @@ docker compose ps        # wait until every service shows (healthy)
 
 Stop: `docker compose down` (data is kept in volumes)
 Reset all data: `docker compose down -v`
+
+## Build
+```bash
+./backend/gradlew -p backend build
+```
