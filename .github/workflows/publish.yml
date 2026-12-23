@@ -1,0 +1,24 @@
+name: Publish
+
+on:
+  push: 
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker build -t ghcr.io/va-run-6626/nextstep/core-api:${{ github.sha }} ./backend
+      - run: docker push ghcr.io/va-run-6626/nextstep/core-api:${{ github.sha }}
+  
+  
