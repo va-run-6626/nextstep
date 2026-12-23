@@ -19,3 +19,4 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
       - run: ./backend/gradlew -p backend build
+      - run: docker build -t core-api:ci ./backend
