@@ -18,7 +18,8 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - run: docker build -t ghcr.io/va-run-6626/nextstep/core-api:${{ github.sha }} ./backend
-      - run: docker push ghcr.io/va-run-6626/nextstep/core-api:${{ github.sha }}
+      - run: docker build -t ghcr.io/${{ github.repository_owner }}/nextstep/core-api:${{ github.sha }} ./backend
+      - run: docker push ghcr.io/${{ github.repository_owner }}/nextstep/core-api:${{ github.sha }}
+
   
   
