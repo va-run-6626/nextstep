@@ -14,6 +14,7 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -45,4 +46,15 @@ public class Assessment {
             joinColumns = @JoinColumn(name = "assessment_id"),
             inverseJoinColumns = @JoinColumn(name = "interest_id"))
     private Set<Interest> interests = new HashSet<>();
+
+    @Builder
+    private Assessment(
+            Integer weeklyHours, String targetRole, String otherSkills, Set<Skill> skills, Set<Interest> interests) {
+        this.weeklyHours = weeklyHours;
+        this.targetRole = targetRole;
+        this.otherSkills = otherSkills;
+        this.skills = skills;
+        this.interests = interests;
+        this.createdAt = Instant.now();
+    }
 }
