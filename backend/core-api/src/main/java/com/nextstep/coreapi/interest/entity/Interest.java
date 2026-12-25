@@ -1,4 +1,4 @@
-package com.nextstep.coreapi.interest;
+package com.nextstep.coreapi.interest.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

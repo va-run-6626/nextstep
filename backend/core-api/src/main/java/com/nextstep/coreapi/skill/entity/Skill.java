@@ -1,4 +1,4 @@
-package com.nextstep.coreapi.skill;
+package com.nextstep.coreapi.skill.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

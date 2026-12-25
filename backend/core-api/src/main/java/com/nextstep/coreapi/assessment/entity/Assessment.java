@@ -1,7 +1,7 @@
-package com.nextstep.coreapi.assessment;
+package com.nextstep.coreapi.assessment.entity;
 
-import com.nextstep.coreapi.interest.Interest;
-import com.nextstep.coreapi.skill.Skill;
+import com.nextstep.coreapi.interest.entity.Interest;
+import com.nextstep.coreapi.skill.entity.Skill;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;

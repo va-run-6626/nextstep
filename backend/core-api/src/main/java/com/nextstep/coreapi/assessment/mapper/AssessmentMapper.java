@@ -1,7 +1,9 @@
-package com.nextstep.coreapi.assessment;
+package com.nextstep.coreapi.assessment.mapper;
 
-import com.nextstep.coreapi.interest.InterestMapper;
-import com.nextstep.coreapi.skill.SkillMapper;
+import com.nextstep.coreapi.assessment.dto.AssessmentResponse;
+import com.nextstep.coreapi.assessment.entity.Assessment;
+import com.nextstep.coreapi.interest.mapper.InterestMapper;
+import com.nextstep.coreapi.skill.mapper.SkillMapper;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

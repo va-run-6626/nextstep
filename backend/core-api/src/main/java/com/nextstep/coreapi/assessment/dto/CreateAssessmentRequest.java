@@ -1,4 +1,4 @@
-package com.nextstep.coreapi.assessment;
+package com.nextstep.coreapi.assessment.dto;
 
 import java.util.Set;
 
