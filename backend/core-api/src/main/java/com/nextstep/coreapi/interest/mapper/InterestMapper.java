@@ -1,5 +1,7 @@
-package com.nextstep.coreapi.interest;
+package com.nextstep.coreapi.interest.mapper;
 
+import com.nextstep.coreapi.interest.dto.InterestResponse;
+import com.nextstep.coreapi.interest.entity.Interest;
 import org.springframework.stereotype.Component;
 
 @Component
