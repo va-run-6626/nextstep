@@ -1,0 +1,48 @@
+package com.nextstep.coreapi.assessment;
+
+import com.nextstep.coreapi.interest.Interest;
+import com.nextstep.coreapi.skill.Skill;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "assessments")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class Assessment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Integer weeklyHours;
+    private String targetRole;
+    private String otherSkills;
+    private Instant createdAt;
+
+    @ManyToMany
+    @JoinTable(
+            name = "assessment_skills",
+            joinColumns = @JoinColumn(name = "assessment_id"),
+            inverseJoinColumns = @JoinColumn(name = "skill_id"))
+    private Set<Skill> skills = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "assessment_interests",
+            joinColumns = @JoinColumn(name = "assessment_id"),
+            inverseJoinColumns = @JoinColumn(name = "interest_id"))
+    private Set<Interest> interests = new HashSet<>();
+}
