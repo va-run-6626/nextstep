@@ -1,0 +1,28 @@
+package com.nextstep.coreapi.assessment;
+
+import com.nextstep.coreapi.interest.InterestMapper;
+import com.nextstep.coreapi.skill.SkillMapper;
+import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class AssessmentMapper {
+
+    private final SkillMapper skillMapper;
+    private final InterestMapper interestMapper;
+
+    public AssessmentResponse toResponse(Assessment assessment) {
+        return new AssessmentResponse(
+                assessment.getId(),
+                assessment.getWeeklyHours(),
+                assessment.getTargetRole(),
+                assessment.getOtherSkills(),
+                assessment.getCreatedAt(),
+                assessment.getSkills().stream().map(skillMapper::toResponse).collect(Collectors.toSet()),
+                assessment.getInterests().stream()
+                        .map(interestMapper::toResponse)
+                        .collect(Collectors.toSet()));
+    }
+}
