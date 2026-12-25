@@ -6,6 +6,9 @@ management:
       probes:
         enabled: true
 spring:
+  jpa:
+    hibernate: 
+      ddl-auto: validate
   datasource: 
     url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
