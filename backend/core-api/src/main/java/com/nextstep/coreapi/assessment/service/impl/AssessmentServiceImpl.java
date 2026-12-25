@@ -3,6 +3,7 @@ package com.nextstep.coreapi.assessment.service.impl;
 import com.nextstep.coreapi.assessment.dto.AssessmentResponse;
 import com.nextstep.coreapi.assessment.dto.CreateAssessmentRequest;
 import com.nextstep.coreapi.assessment.entity.Assessment;
+import com.nextstep.coreapi.assessment.exception.AssessmentNotFoundException;
 import com.nextstep.coreapi.assessment.mapper.AssessmentMapper;
 import com.nextstep.coreapi.assessment.repository.IAssessmentRepository;
 import com.nextstep.coreapi.assessment.service.IAssessmentService;
@@ -31,6 +32,15 @@ public class AssessmentServiceImpl implements IAssessmentService {
         Set<Interest> interests = interestService.getAllByIds(assessmentRequest.interestIds());
         Assessment assessment = assessmentMapper.toEntity(assessmentRequest, skills, interests);
         assessment = assessmentRepository.save(assessment);
+        return assessmentMapper.toResponse(assessment);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public AssessmentResponse getById(Long id) {
+        Assessment assessment = assessmentRepository
+                .findById(id)
+                .orElseThrow(() -> new AssessmentNotFoundException("Assessment not found with id : " + id));
         return assessmentMapper.toResponse(assessment);
     }
 }
