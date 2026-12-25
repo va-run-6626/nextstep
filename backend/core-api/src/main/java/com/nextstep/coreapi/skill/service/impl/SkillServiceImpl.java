@@ -1,6 +1,7 @@
 package com.nextstep.coreapi.skill.service.impl;
 
 import com.nextstep.coreapi.skill.entity.Skill;
+import com.nextstep.coreapi.skill.exception.UnknownSkillException;
 import com.nextstep.coreapi.skill.repository.ISkillRepository;
 import com.nextstep.coreapi.skill.service.ISkillService;
 import java.util.HashSet;
@@ -22,7 +23,7 @@ public class SkillServiceImpl implements ISkillService {
             for (Skill skill : skills) {
                 missingSkills.remove(skill.getId());
             }
-            throw new IllegalArgumentException("Unknown skill ids: " + missingSkills);
+            throw new UnknownSkillException(missingSkills);
         }
         return new HashSet<>(skills);
     }

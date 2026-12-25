@@ -1,6 +1,7 @@
 package com.nextstep.coreapi.interest.service.impl;
 
 import com.nextstep.coreapi.interest.entity.Interest;
+import com.nextstep.coreapi.interest.exception.UnknownInterestException;
 import com.nextstep.coreapi.interest.repository.IInterestRepository;
 import com.nextstep.coreapi.interest.service.IInterestService;
 import java.util.HashSet;
@@ -23,7 +24,7 @@ public class InterestServiceImpl implements IInterestService {
             for (Interest interest : interests) {
                 missingInterests.remove(interest.getId());
             }
-            throw new IllegalArgumentException("Unknown interest ids: " + missingInterests);
+            throw new UnknownInterestException(missingInterests);
         }
         return new HashSet<>(interests);
     }
