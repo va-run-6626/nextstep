@@ -38,9 +38,8 @@ public class AssessmentServiceImpl implements IAssessmentService {
     @Override
     @Transactional(readOnly = true)
     public AssessmentResponse getById(Long id) {
-        Assessment assessment = assessmentRepository
-                .findById(id)
-                .orElseThrow(() -> new AssessmentNotFoundException("Assessment not found with id : " + id));
+        Assessment assessment =
+                assessmentRepository.findById(id).orElseThrow(() -> new AssessmentNotFoundException(id));
         return assessmentMapper.toResponse(assessment);
     }
 }

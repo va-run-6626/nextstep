@@ -1,11 +1,10 @@
 package com.nextstep.coreapi.assessment.exception;
 
-public class AssessmentNotFoundException extends RuntimeException {
-    public AssessmentNotFoundException() {
-        super();
-    }
+import com.nextstep.coreapi.common.exception.ApiException;
+import com.nextstep.coreapi.common.exception.ErrorCode;
 
-    public AssessmentNotFoundException(String message) {
-        super(message);
+public class AssessmentNotFoundException extends ApiException {
+    public AssessmentNotFoundException(Long id) {
+        super(ErrorCode.ASSESSMENT_NOT_FOUND, "Assessment not found with id: " + id);
     }
 }
