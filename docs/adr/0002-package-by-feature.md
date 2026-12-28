@@ -1,6 +1,6 @@
 # ADR-002: Package by feature in core-api
 
-**Status:** Accepted · 2026-12-18
+**Status:** Accepted · 2026-12-18 · Updated 2026-12-28
 
 ## Context
 core-api is the first real service. Its code will grow feature by
@@ -28,3 +28,16 @@ to a minimum.
   rework.
 - Not hexagonal yet: no ports and adapters until a feature has a
   second implementation to swap in. Revisit if that happens.
+
+## Update 2026-12-28: layer folders inside each feature
+Features now have their own folders for `controller`, `service`,
+`repository`, `entity`, `dto`, `mapper` and `exception`. In Java each
+folder is a separate package, so most classes have to be public. This
+replaces the "package-private by default" rule above.
+
+New rule: a feature's repository is used only by that feature's own
+service. Other features go through its service interface, for example
+`ISkillService`.
+
+The compiler no longer enforces this, so we check it in code review.
+If it gets broken often, add an automatic architecture test.
