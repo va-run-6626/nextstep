@@ -1,4 +1,29 @@
 {
     "realm": "nextstep",
-    "enabled": true
+    "enabled": true,
+    "users": [
+        {
+            "username": "testuser",
+            "enabled": true,
+            "email": "testuser@example.com",
+            "emailVerified": true,
+            "firstName": "test",
+            "lastName": "User-1",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "test",
+                    "temporary": false
+                }
+            ]
+        }
+    ],
+    "clients": [
+        {
+            "clientId": "nextstep-web",
+            "enabled": true,
+            "publicClient": true,
+            "directAccessGrantsEnabled": true
+        }
+    ]
 }
