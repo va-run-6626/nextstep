@@ -81,4 +81,14 @@ public class AssessmentApiTests {
         // Assert
         assertThat(found).usingRecursiveComparison().isEqualTo(saved);
     }
+
+    @Test
+    public void noAssessmentWithoutToken() {
+        restTestClient
+                .get()
+                .uri("/api/v1/assessments/{id}", 3)
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
+    }
 }
