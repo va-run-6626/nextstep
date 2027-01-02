@@ -29,7 +29,8 @@ public class AssessmentController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AssessmentResponse> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(assessmentService.getById(id));
+    public ResponseEntity<AssessmentResponse> getByIdAndOwnerId(
+            @PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok(assessmentService.getByIdAndOwnerId(id, jwt.getSubject()));
     }
 }

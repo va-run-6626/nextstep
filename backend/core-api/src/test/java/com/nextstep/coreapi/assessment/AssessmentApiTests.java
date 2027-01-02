@@ -46,6 +46,12 @@ public class AssessmentApiTests {
                 .subject("user-1")
                 .build();
         when(jwtDecoder.decode("test-token")).thenReturn(jwt);
+
+        Jwt jwt2 = Jwt.withTokenValue("other-token")
+                .header("alg", "none")
+                .subject("user-2")
+                .build();
+        when(jwtDecoder.decode("other-token")).thenReturn(jwt2);
     }
 
     @Test
@@ -90,5 +96,34 @@ public class AssessmentApiTests {
                 .exchange()
                 .expectStatus()
                 .isUnauthorized();
+    }
+
+    @Test
+    public void otherUserCannotReadAssessment() {
+        // Arrange
+        Set<Long> skillIds = Set.of(1L, 5L, 12L);
+        Set<Long> interestIds = Set.of(5L, 9L);
+        CreateAssessmentRequest request = new CreateAssessmentRequest(10, null, null, skillIds, interestIds);
+        // Act
+        var saved = restTestClient
+                .post()
+                .uri("/api/v1/assessments")
+                .header("Authorization", "Bearer test-token")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(request)
+                .exchange()
+                .expectStatus()
+                .isCreated()
+                .expectBody(AssessmentResponse.class)
+                .returnResult()
+                .getResponseBody();
+
+        restTestClient
+                .get()
+                .uri("/api/v1/assessments/{id}", saved.id())
+                .header("Authorization", "Bearer other-token")
+                .exchange()
+                .expectStatus()
+                .isNotFound();
     }
 }

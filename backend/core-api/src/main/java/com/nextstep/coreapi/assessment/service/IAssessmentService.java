@@ -6,5 +6,5 @@ import com.nextstep.coreapi.assessment.dto.CreateAssessmentRequest;
 public interface IAssessmentService {
     AssessmentResponse create(CreateAssessmentRequest assessmentRequest, String ownerId);
 
-    AssessmentResponse getById(Long id);
+    AssessmentResponse getByIdAndOwnerId(Long id, String ownerId);
 }
