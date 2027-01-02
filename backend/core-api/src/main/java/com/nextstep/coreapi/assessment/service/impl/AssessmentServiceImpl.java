@@ -27,10 +27,10 @@ public class AssessmentServiceImpl implements IAssessmentService {
 
     @Override
     @Transactional
-    public AssessmentResponse create(CreateAssessmentRequest assessmentRequest) {
+    public AssessmentResponse create(CreateAssessmentRequest assessmentRequest, String ownerId) {
         Set<Skill> skills = skillService.getAllByIds(assessmentRequest.skillIds());
         Set<Interest> interests = interestService.getAllByIds(assessmentRequest.interestIds());
-        Assessment assessment = assessmentMapper.toEntity(assessmentRequest, skills, interests);
+        Assessment assessment = assessmentMapper.toEntity(assessmentRequest, skills, interests, ownerId);
         assessment = assessmentRepository.save(assessment);
         return assessmentMapper.toResponse(assessment);
     }
