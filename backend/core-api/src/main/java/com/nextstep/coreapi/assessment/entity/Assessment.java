@@ -33,6 +33,7 @@ public class Assessment {
     private String targetRole;
     private String otherSkills;
     private Instant createdAt;
+    private String ownerId;
 
     @ManyToMany
     @JoinTable(
@@ -50,12 +51,18 @@ public class Assessment {
 
     @Builder
     private Assessment(
-            Integer weeklyHours, String targetRole, String otherSkills, Set<Skill> skills, Set<Interest> interests) {
+            Integer weeklyHours,
+            String targetRole,
+            String otherSkills,
+            Set<Skill> skills,
+            Set<Interest> interests,
+            String ownerId) {
         this.weeklyHours = weeklyHours;
         this.targetRole = targetRole;
         this.otherSkills = otherSkills;
         this.skills = skills;
         this.interests = interests;
         this.createdAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        this.ownerId = ownerId;
     }
 }

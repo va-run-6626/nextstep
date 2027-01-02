@@ -6,6 +6,8 @@ import com.nextstep.coreapi.assessment.service.IAssessmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,12 +24,13 @@ public class AssessmentController {
 
     @PostMapping
     public ResponseEntity<AssessmentResponse> createAssessment(
-            @Validated @RequestBody CreateAssessmentRequest assessmentRequest) {
-        return new ResponseEntity<>(assessmentService.create(assessmentRequest), HttpStatus.CREATED);
+            @Validated @RequestBody CreateAssessmentRequest assessmentRequest, @AuthenticationPrincipal Jwt jwt) {
+        return new ResponseEntity<>(assessmentService.create(assessmentRequest, jwt.getSubject()), HttpStatus.CREATED);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AssessmentResponse> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(assessmentService.getById(id));
+    public ResponseEntity<AssessmentResponse> getByIdAndOwnerId(
+            @PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok(assessmentService.getByIdAndOwnerId(id, jwt.getSubject()));
     }
 }

@@ -32,11 +32,13 @@ public class AssessmentMapper {
                         .collect(Collectors.toSet()));
     }
 
-    public Assessment toEntity(CreateAssessmentRequest assessmentRequest, Set<Skill> skills, Set<Interest> interests) {
+    public Assessment toEntity(
+            CreateAssessmentRequest assessmentRequest, Set<Skill> skills, Set<Interest> interests, String ownerId) {
         return Assessment.builder()
                 .weeklyHours(assessmentRequest.weeklyHours())
                 .targetRole(assessmentRequest.targetRole())
                 .otherSkills(assessmentRequest.otherSkills())
+                .ownerId(ownerId)
                 .skills(skills)
                 .interests(interests)
                 .build();
