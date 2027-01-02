@@ -56,24 +56,7 @@ public class AssessmentApiTests {
 
     @Test
     public void savedAssessmentCanBeReadBack() {
-        // Arrange
-        Set<Long> skillIds = Set.of(1L, 5L, 12L);
-        Set<Long> interestIds = Set.of(5L, 9L);
-        CreateAssessmentRequest request = new CreateAssessmentRequest(10, null, null, skillIds, interestIds);
-        // Act
-        var saved = restTestClient
-                .post()
-                .uri("/api/v1/assessments")
-                .header("Authorization", "Bearer test-token")
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(request)
-                .exchange()
-                .expectStatus()
-                .isCreated()
-                .expectBody(AssessmentResponse.class)
-                .returnResult()
-                .getResponseBody();
-
+        var saved = saveAssessment("test-token");
         AssessmentResponse found = restTestClient
                 .get()
                 .uri("/api/v1/assessments/{id}", saved.id())
@@ -84,7 +67,7 @@ public class AssessmentApiTests {
                 .expectBody(AssessmentResponse.class)
                 .returnResult()
                 .getResponseBody();
-        // Assert
+
         assertThat(found).usingRecursiveComparison().isEqualTo(saved);
     }
 
@@ -100,15 +83,25 @@ public class AssessmentApiTests {
 
     @Test
     public void otherUserCannotReadAssessment() {
-        // Arrange
+        var saved = saveAssessment("test-token");
+        restTestClient
+                .get()
+                .uri("/api/v1/assessments/{id}", saved.id())
+                .header("Authorization", "Bearer other-token")
+                .exchange()
+                .expectStatus()
+                .isNotFound();
+    }
+
+    private AssessmentResponse saveAssessment(String token) {
         Set<Long> skillIds = Set.of(1L, 5L, 12L);
         Set<Long> interestIds = Set.of(5L, 9L);
         CreateAssessmentRequest request = new CreateAssessmentRequest(10, null, null, skillIds, interestIds);
-        // Act
+
         var saved = restTestClient
                 .post()
                 .uri("/api/v1/assessments")
-                .header("Authorization", "Bearer test-token")
+                .header("Authorization", "Bearer " + token)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(request)
                 .exchange()
@@ -117,13 +110,6 @@ public class AssessmentApiTests {
                 .expectBody(AssessmentResponse.class)
                 .returnResult()
                 .getResponseBody();
-
-        restTestClient
-                .get()
-                .uri("/api/v1/assessments/{id}", saved.id())
-                .header("Authorization", "Bearer other-token")
-                .exchange()
-                .expectStatus()
-                .isNotFound();
+        return saved;
     }
 }
