@@ -4,7 +4,7 @@ set -euo pipefail
 
 ISSUER=http://localhost:8082/realms/nextstep
 CLIENT_ID=nextstep-web
-USER_NAME=testuser
+USER_NAME=${1:-testuser}
 PASSWORD=test
 
 curl -s $ISSUER/protocol/openid-connect/token \
